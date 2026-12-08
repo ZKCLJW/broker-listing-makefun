@@ -25,7 +25,9 @@ MAKEFUN_OUTPUT_DIR=out python3 main.py   # writes out/entry.txt (124 words, 763 
 ```
 
 Without `MAKEFUN_OUTPUT_DIR` it writes to `/output/entry.txt`, as the sandbox
-expects. Python standard library only; no network; deterministic.
+expects. Python standard library only; no network; deterministic. Before
+writing, the program validates the listing against the brief: 100–130 words,
+a price header first, exactly one key-features line, and a disclosure present.
 
 ## License
 

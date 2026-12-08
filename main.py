@@ -29,7 +29,18 @@ LISTING = (
 )
 
 
+def _validate(text):
+    """Gate the listing against the brief before it is written."""
+    words = text.split()
+    assert 100 <= len(words) <= 130, f"word count {len(words)} outside 100-130"
+    assert text.startswith("$"), "listing must open with the price header"
+    assert text.count("key features") == 1, "exactly one key-features line"
+    assert "Disclosure:" in text, "disclosure must be present"
+    assert 1 <= len(text) <= 900, "entry must be 1-900 characters"
+
+
 def main():
+    _validate(LISTING)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
